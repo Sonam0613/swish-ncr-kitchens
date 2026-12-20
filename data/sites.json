@@ -1,0 +1,798 @@
+{
+ "weights": {
+  "population": 0.25,
+  "offices": 0.2,
+  "students": 0.15,
+  "food_habit": 0.15,
+  "affluence": 0.15,
+  "nightlife": 0.1
+ },
+ "radius_km": 1.0,
+ "total_unserved": 1088.5,
+ "n_tiles": 4400,
+ "n_served_tiles": 63,
+ "sites": [
+  {
+   "rank": 1,
+   "h3": "883da10299fffff",
+   "lat": 28.54005,
+   "lon": 77.24849,
+   "name": "Chittaranjan Park",
+   "also": [
+    "Pamposh Enclave",
+    "Greater Kailash Enclave I",
+    "Chiragh Enclave",
+    "NRI Enclave",
+    "Greater Kailash II"
+   ],
+   "city": "Delhi",
+   "unserved_demand": 6.105,
+   "share_of_unserved": 0.0056,
+   "counts": {
+    "population": 164800,
+    "youth_share": 0.205,
+    "offices": 30,
+    "commercial_share": 0.07,
+    "colleges": 13,
+    "coaching": 16,
+    "pgs": 3,
+    "food": 256,
+    "premium": 13,
+    "night": 28
+   },
+   "signals": {
+    "population": 0.943,
+    "offices": 0.741,
+    "students": 0.79,
+    "food_habit": 0.982,
+    "affluence": 0.844,
+    "nightlife": 0.957
+   },
+   "examples": {
+    "colleges": [
+     "Ramanujan College",
+     "Deshbandhu College",
+     "Institute of Chinese Studies, Delhi",
+     "Talent Sports Academy"
+    ],
+    "offices": [
+     "eShare Informatics",
+     "Modi Tower",
+     "ManpraX Software LLP",
+     "Ekitai Solutions Private Limited"
+    ],
+    "pgs": [
+     "Nomadia Hostel",
+     "Bunkin",
+     "Lisas Homestay"
+    ],
+    "night": [
+     "Dungeon mini club",
+     "Edna Lounge",
+     "Deja Brew"
+    ],
+    "premium": [
+     "Starbucks",
+     "Theobroma Patisserie India",
+     "Third Wave Coffee",
+     "Blue Tokai Coffee Roasters | GK2, M57"
+    ]
+   },
+   "nearest_kitchen": {
+    "name": "East of Kailash",
+    "city": "Delhi",
+    "km": 1.9
+   },
+   "type": "affluent",
+   "confidence": "Fairly sure (3 of 5 Delhi kitchens placed)",
+   "display": "Greater Kailash II - CR Park",
+   "stays_in_top10_pct": 100
+  },
+  {
+   "rank": 2,
+   "h3": "883da11409fffff",
+   "lat": 28.63086,
+   "lon": 77.21641,
+   "name": "Connaught Place",
+   "also": [
+    "Kashmiri Market",
+    "Shankar Market",
+    "Railway Colony"
+   ],
+   "city": "Delhi",
+   "unserved_demand": 5.688,
+   "share_of_unserved": 0.0052,
+   "counts": {
+    "population": 42700,
+    "youth_share": 0.211,
+    "offices": 54,
+    "commercial_share": 0.212,
+    "colleges": 46,
+    "coaching": 24,
+    "pgs": 10,
+    "food": 483,
+    "premium": 18,
+    "night": 77
+   },
+   "signals": {
+    "population": 0.631,
+    "offices": 0.966,
+    "students": 0.742,
+    "food_habit": 0.974,
+    "affluence": 0.702,
+    "nightlife": 0.988
+   },
+   "examples": {
+    "colleges": [
+     "Trigya School of Finance and Management",
+     "Instituto Cervantes en Nueva Delhi",
+     "University of Chicago Delhi Office",
+     "Delhi Institute of Management and Services"
+    ],
+    "offices": [
+     "myDesk Connaught Place",
+     "Vayam Technologies Ltd.",
+     "Zion Digital Technologies Pvt Ltd",
+     "Facebook Delhi"
+    ],
+    "pgs": [
+     "YMCA Tourist hostel",
+     "Blue Triangle Guest House",
+     "National YMCA Hostel"
+    ],
+    "night": [
+     "Lord of the Drinks",
+     "Warehouse Cafe",
+     "Ardor"
+    ],
+    "premium": [
+     "Starbucks Shivaji Stadium",
+     "Diggin",
+     "Hard Rock Cafe New Delhi",
+     "Cafe Delhi Heights"
+    ]
+   },
+   "nearest_kitchen": {
+    "name": "Shakti Nagar",
+    "city": "Delhi",
+    "km": 5.8
+   },
+   "type": "office",
+   "confidence": "Fairly sure (3 of 5 Delhi kitchens placed)",
+   "display": "Connaught Place",
+   "stays_in_top10_pct": 100
+  },
+  {
+   "rank": 3,
+   "h3": "883da102c7fffff",
+   "lat": 28.53033,
+   "lon": 77.21471,
+   "name": "Malviya Nagar",
+   "also": [
+    "Hauz Rani",
+    "Khirki",
+    "Saket District Centre",
+    "Saket",
+    "Press Enclave"
+   ],
+   "city": "Delhi",
+   "unserved_demand": 5.633,
+   "share_of_unserved": 0.0052,
+   "counts": {
+    "population": 98000,
+    "youth_share": 0.205,
+    "offices": 18,
+    "commercial_share": 0.055,
+    "colleges": 12,
+    "coaching": 22,
+    "pgs": 6,
+    "food": 332,
+    "premium": 14,
+    "night": 27
+   },
+   "signals": {
+    "population": 0.849,
+    "offices": 0.802,
+    "students": 0.727,
+    "food_habit": 0.958,
+    "affluence": 0.558,
+    "nightlife": 0.957
+   },
+   "examples": {
+    "colleges": [
+     "Deakin University",
+     "VLCC School of Beauty- Malviya Nagar",
+     "Max Institute of Medical Education - MIME",
+     "Dariyaganj"
+    ],
+    "offices": [
+     "Twistfuture Software Private Limited",
+     "Codegenix Technologies",
+     "Prakhar Software Solutions Limited",
+     "Renusoft Innovations Private Limited"
+    ],
+    "pgs": [
+     "The Desire Hostel",
+     "Xpert PG",
+     "Zolo Cherry PG in Malviya nagar"
+    ],
+    "night": [
+     "Flow Brew & Dine",
+     "Club London",
+     "The Beer Cafe"
+    ],
+    "premium": [
+     "Starbucks",
+     "Costa Coffee",
+     "Perch",
+     "Yeti - The Himalayan Kitchen, Saket"
+    ]
+   },
+   "nearest_kitchen": {
+    "name": "East of Kailash",
+    "city": "Delhi",
+    "km": 4.2
+   },
+   "type": "family",
+   "confidence": "Fairly sure (3 of 5 Delhi kitchens placed)",
+   "display": "Malviya Nagar - Saket",
+   "stays_in_top10_pct": 85
+  },
+  {
+   "rank": 4,
+   "h3": "883da1060dfffff",
+   "lat": 28.58121,
+   "lon": 77.31928,
+   "name": "Harola",
+   "also": [],
+   "city": "Noida",
+   "unserved_demand": 5.618,
+   "share_of_unserved": 0.0052,
+   "counts": {
+    "population": 67200,
+    "youth_share": 0.205,
+    "offices": 189,
+    "commercial_share": 0.106,
+    "colleges": 23,
+    "coaching": 35,
+    "pgs": 5,
+    "food": 122,
+    "premium": 3,
+    "night": 12
+   },
+   "signals": {
+    "population": 0.735,
+    "offices": 0.776,
+    "students": 0.819,
+    "food_habit": 0.943,
+    "affluence": 0.694,
+    "nightlife": 0.95
+   },
+   "examples": {
+    "colleges": [
+     "Global Institute of Management and Technology",
+     "hireED",
+     "Way my university",
+     "NAEMD Delhi NCR"
+    ],
+    "offices": [
+     "Spaces Max Towers",
+     "Asiatech Inc",
+     "Travel Portal Solution",
+     "Makemaya Private Limited"
+    ],
+    "pgs": [
+     "Zolo Pear",
+     "Zolo Cosmopolis PG in Sector 27 Noida",
+     "Zolo Vital - PG for Men in Sector 27 Noida"
+    ],
+    "night": [
+     "NEXA",
+     "Allwyn Brewery & Distillery Pvt Ltd",
+     "Nut Lounge By Nutraj"
+    ],
+    "premium": [
+     "Mamagoto",
+     "Cafe Delhi Heights",
+     "Theobroma Patisserie India"
+    ]
+   },
+   "nearest_kitchen": {
+    "name": "Sector 126",
+    "city": "Noida",
+    "km": 4.4
+   },
+   "type": "student",
+   "confidence": "Check first (3 of 7 Noida kitchens placed)",
+   "display": "Noida Sector 18",
+   "stays_in_top10_pct": 100
+  },
+  {
+   "rank": 5,
+   "h3": "883da1a907fffff",
+   "lat": 28.62764,
+   "lon": 77.36502,
+   "name": "Sector 62",
+   "also": [
+    "Amrapali Green",
+    "HRC Professionals"
+   ],
+   "city": "Noida",
+   "unserved_demand": 5.513,
+   "share_of_unserved": 0.0051,
+   "counts": {
+    "population": 101200,
+    "youth_share": 0.214,
+    "offices": 104,
+    "commercial_share": 0.099,
+    "colleges": 26,
+    "coaching": 19,
+    "pgs": 7,
+    "food": 98,
+    "premium": 4,
+    "night": 2
+   },
+   "signals": {
+    "population": 0.849,
+    "offices": 0.958,
+    "students": 0.804,
+    "food_habit": 0.892,
+    "affluence": 0.42,
+    "nightlife": 0.665
+   },
+   "examples": {
+    "colleges": [
+     "Jaypee Institute of Information Technology",
+     "Jaipuria Institute of Management",
+     "Indian Academy of Highway Engineers",
+     "Hierank Business School"
+    ],
+    "offices": [
+     "Misha Infotech Private Limited",
+     "Unikove Technologies Private Limited",
+     "Umbrella Infocare Private Limited",
+     "Upadpro Software & Services Pvt. Ltd."
+    ],
+    "pgs": [
+     "Your space Girls Hostel - Sector 62 RN 72",
+     "Sector 62 Boys PG (PGNoida.com)",
+     "Boys Girls PG  62 (PGNoida.com)"
+    ],
+    "night": [
+     "Cafe Beernation",
+     "Downtown Noida"
+    ],
+    "premium": [
+     "Mamagoto",
+     "Starbucks",
+     "Third Wave Coffee - Noida Sector 63"
+    ]
+   },
+   "nearest_kitchen": {
+    "name": "Vaishali",
+    "city": "Ghaziabad",
+    "km": 3.7
+   },
+   "type": "office",
+   "confidence": "Check first (3 of 7 Noida kitchens placed)",
+   "display": "Noida Sector 62",
+   "stays_in_top10_pct": 100
+  },
+  {
+   "rank": 6,
+   "h3": "883da1153dfffff",
+   "lat": 28.55809,
+   "lon": 77.20257,
+   "name": "Green Park",
+   "also": [
+    "Green Park Extension",
+    "Yusuf Sarai",
+    "Arjun Nagar",
+    "Yusuf Sarai Market",
+    "Hauz Khas Apartments"
+   ],
+   "city": "Delhi",
+   "unserved_demand": 5.51,
+   "share_of_unserved": 0.0051,
+   "counts": {
+    "population": 74400,
+    "youth_share": 0.204,
+    "offices": 15,
+    "commercial_share": 0.019,
+    "colleges": 13,
+    "coaching": 29,
+    "pgs": 7,
+    "food": 302,
+    "premium": 9,
+    "night": 41
+   },
+   "signals": {
+    "population": 0.759,
+    "offices": 0.722,
+    "students": 0.804,
+    "food_habit": 0.958,
+    "affluence": 0.704,
+    "nightlife": 0.831
+   },
+   "examples": {
+    "colleges": [
+     "Indian School of Public Policy",
+     "NIFT",
+     "Indian Institute of  Technology, Delhi",
+     "National Institute of Fashion Technology"
+    ],
+    "offices": [
+     "Let's Cowork",
+     "Computer Ware India Private Limited",
+     "iTech Mission Private Limited (ITM)",
+     "Capricot Technologies Private Limited"
+    ],
+    "pgs": [
+     "EcoHome Girls PG",
+     "Workcoh",
+     "PG-Diams"
+    ],
+    "night": [
+     "Auro Kitchen Bar",
+     "Vapour Bar Exchange",
+     "Epic Restro Bar"
+    ],
+    "premium": [
+     "Yeti The Himalayan Kitchen",
+     "Hauz Khas Social",
+     "Smoke House Deli",
+     "Third Wave Coffee - Deer Park"
+    ]
+   },
+   "nearest_kitchen": {
+    "name": "East of Kailash",
+    "city": "Delhi",
+    "km": 4.1
+   },
+   "type": "student",
+   "confidence": "Fairly sure (3 of 5 Delhi kitchens placed)",
+   "display": "Green Park - Hauz Khas",
+   "stays_in_top10_pct": 85
+  },
+  {
+   "rank": 7,
+   "h3": "883da1181dfffff",
+   "lat": 28.41719,
+   "lon": 77.04638,
+   "name": "Sector 49",
+   "also": [
+    "South City II",
+    "Orchid Petals",
+    "Sispal Vihar",
+    "Lilac 2",
+    "Malibu Town"
+   ],
+   "city": "Gurugram",
+   "unserved_demand": 5.481,
+   "share_of_unserved": 0.005,
+   "counts": {
+    "population": 39700,
+    "youth_share": 0.192,
+    "offices": 110,
+    "commercial_share": 0.032,
+    "colleges": 8,
+    "coaching": 19,
+    "pgs": 4,
+    "food": 193,
+    "premium": 5,
+    "night": 14
+   },
+   "signals": {
+    "population": 0.657,
+    "offices": 0.955,
+    "students": 0.79,
+    "food_habit": 0.965,
+    "affluence": 0.559,
+    "nightlife": 0.805
+   },
+   "examples": {
+    "colleges": [
+     "K.R. Mangalam University - Gurgaon",
+     "IMTC- Gurgaon, NCR",
+     "ISBM Gurgaon",
+     "Best Commerce Coaching Institute of Gurgaon"
+    ],
+    "offices": [
+     "Pocket HRMS - Payroll Software Provider",
+     "Radiansys Technologies Private Limited",
+     "Aesthisia Datacenters",
+     "Virasat Solutions"
+    ],
+    "pgs": [
+     "Zolo Bloom - PG in Sector 49 Gurgaon",
+     "Stanza Living - Uppal South End Flat 2",
+     "Shree Durga PG Gurgaon"
+    ],
+    "night": [
+     "Brewocrat Brewery Skybar and Kitchen",
+     "Tap House Brewpub and Kitchen",
+     "Kultür Gurugram"
+    ],
+    "premium": [
+     "Blue Tokai Coffee Roasters | Spaze Boulevard",
+     "Third Wave Coffee",
+     "Starbucks",
+     "Cafe Delhi Heights"
+    ]
+   },
+   "nearest_kitchen": {
+    "name": "Sector 38",
+    "city": "Gurugram",
+    "km": 2.1
+   },
+   "type": "office",
+   "confidence": "Check first (6 of 14 Gurugram kitchens placed)",
+   "display": "Gurugram Sector 49 - Sohna Road",
+   "stays_in_top10_pct": 100
+  },
+  {
+   "rank": 8,
+   "h3": "883da11a9bfffff",
+   "lat": 28.4779,
+   "lon": 77.09065,
+   "name": "Sector 28",
+   "also": [
+    "DLF Phase 1",
+    "Sahara Grace",
+    "Sikanderpur",
+    "Saraswati Vihar",
+    "HUDA"
+   ],
+   "city": "Gurugram",
+   "unserved_demand": 5.452,
+   "share_of_unserved": 0.005,
+   "counts": {
+    "population": 38800,
+    "youth_share": 0.192,
+    "offices": 22,
+    "commercial_share": 0.026,
+    "colleges": 8,
+    "coaching": 9,
+    "pgs": 9,
+    "food": 169,
+    "premium": 7,
+    "night": 41
+   },
+   "signals": {
+    "population": 0.65,
+    "offices": 0.685,
+    "students": 0.747,
+    "food_habit": 0.963,
+    "affluence": 0.838,
+    "nightlife": 0.97
+   },
+   "examples": {
+    "colleges": [
+     "School of Skills Development in Hospitality",
+     "ACMT Group Of Colleges",
+     "JD Institute of Fashion Technology",
+     "Ritsumeikan India Office"
+    ],
+    "offices": [
+     "Gurugram Bakery",
+     "Edelman Digital HQ",
+     "SharedReach Mobility Services",
+     "HuntOffices Coworking Space MG Road Gurgaon"
+    ],
+    "pgs": [
+     "Zolo Nivaas - PG in DLF Phase 4 | Coliving PG",
+     "Ksh34 Pg",
+     "Stanza Living - House No. 31 Sec 28"
+    ],
+    "night": [
+     "7 Barrel Brew Pub",
+     "Waka Waka The Night Club",
+     "The Big Shot"
+    ],
+    "premium": [
+     "Costa Coffee",
+     "Blue Tokai Coffee Roasters",
+     "Starbucks",
+     "Theobroma Patisserie India"
+    ]
+   },
+   "nearest_kitchen": {
+    "name": "Sushant Lok I",
+    "city": "Gurugram",
+    "km": 2.0
+   },
+   "type": "affluent",
+   "confidence": "Check first (6 of 14 Gurugram kitchens placed)",
+   "display": "Gurugram Sector 28 - MG Road",
+   "stays_in_top10_pct": 100
+  },
+  {
+   "rank": 9,
+   "h3": "883da115edfffff",
+   "lat": 28.56707,
+   "lon": 77.22654,
+   "name": "Andrews Ganj",
+   "also": [
+    "Chuni Lahri Basti",
+    "Wazir Nagar",
+    "South Extension",
+    "Hudco Place",
+    "Nanak Chand Basti"
+   ],
+   "city": "Delhi",
+   "unserved_demand": 5.304,
+   "share_of_unserved": 0.0049,
+   "counts": {
+    "population": 120200,
+    "youth_share": 0.205,
+    "offices": 24,
+    "commercial_share": 0.01,
+    "colleges": 24,
+    "coaching": 37,
+    "pgs": 10,
+    "food": 143,
+    "premium": 4,
+    "night": 25
+   },
+   "signals": {
+    "population": 0.891,
+    "offices": 0.67,
+    "students": 0.744,
+    "food_habit": 0.951,
+    "affluence": 0.418,
+    "nightlife": 0.842
+   },
+   "examples": {
+    "colleges": [
+     "International Polytechnic",
+     "Rajkumari Amrit Kaur College of Nursing",
+     "Wagish Study Campus",
+     "Port City International University"
+    ],
+    "offices": [
+     "Extrieve Technologies",
+     "Webbrains",
+     "Adeep My It Solution",
+     "Hub and Oak Interiors"
+    ],
+    "pgs": [
+     "Aastha PG",
+     "Fabindia, South Extension Part 2",
+     "Boribista Hostel"
+    ],
+    "night": [
+     "Te Amo Restaurant & Bar",
+     "nebo by The Sky High",
+     "AKRA"
+    ],
+    "premium": [
+     "Starbucks",
+     "Blue Tokai Coffee Roasters | Defence Colony, Delhi",
+     "Def Col Social",
+     "Theobroma Bakery and Cake Shop"
+    ]
+   },
+   "nearest_kitchen": {
+    "name": "East of Kailash",
+    "city": "Delhi",
+    "km": 2.1
+   },
+   "type": "family",
+   "confidence": "Fairly sure (3 of 5 Delhi kitchens placed)",
+   "display": "South Extension - Andrews Ganj",
+   "stays_in_top10_pct": 100
+  },
+  {
+   "rank": 10,
+   "h3": "883da114d5fffff",
+   "lat": 28.64354,
+   "lon": 77.28958,
+   "name": "Preet Vihar",
+   "also": [
+    "Mausam Vihar",
+    "Gujrat Vihar",
+    "NDMC Society",
+    "Chitra Vihar",
+    "Swasthya Vihar"
+   ],
+   "city": "Delhi",
+   "unserved_demand": 5.197,
+   "share_of_unserved": 0.0048,
+   "counts": {
+    "population": 264500,
+    "youth_share": 0.197,
+    "offices": 23,
+    "commercial_share": 0.07,
+    "colleges": 23,
+    "coaching": 40,
+    "pgs": 5,
+    "food": 168,
+    "premium": 0,
+    "night": 12
+   },
+   "signals": {
+    "population": 0.974,
+    "offices": 0.818,
+    "students": 0.76,
+    "food_habit": 0.939,
+    "affluence": 0.0,
+    "nightlife": 0.805
+   },
+   "examples": {
+    "colleges": [
+     "Ideal Institute of Management and Technology",
+     "Scholars Group of Education",
+     "Delhi Women College",
+     "Hope Institute Of Hospitality Management"
+    ],
+    "offices": [
+     "YKS It Services Pvt.Ltd.",
+     "Para Digital Technologies",
+     "Techchef Data Recovery",
+     "Quantum IT Innovation"
+    ],
+    "pgs": [
+     "Aadi Paying Guest",
+     "Aggarwal Pg House",
+     "Stayho Hostels"
+    ],
+    "night": [
+     "Lord Of The Drinks",
+     "Crystal Lounge & Bar",
+     "Zerby Club"
+    ],
+    "premium": []
+   },
+   "nearest_kitchen": {
+    "name": "Vaishali",
+    "city": "Ghaziabad",
+    "km": 4.4
+   },
+   "type": "family",
+   "confidence": "Fairly sure (3 of 5 Delhi kitchens placed)",
+   "display": "Preet Vihar - Laxmi Nagar",
+   "stays_in_top10_pct": 76
+  }
+ ],
+ "by_city": [
+  {
+   "city": "Delhi",
+   "tiles": 1940,
+   "pop": 19393306.0,
+   "unserved": 597.8
+  },
+  {
+   "city": "Faridabad",
+   "tiles": 345,
+   "pop": 1549189.625,
+   "unserved": 65.5
+  },
+  {
+   "city": "Ghaziabad",
+   "tiles": 864,
+   "pop": 3741492.5,
+   "unserved": 130.6
+  },
+  {
+   "city": "Gurugram",
+   "tiles": 580,
+   "pop": 1507650.875,
+   "unserved": 138.7
+  },
+  {
+   "city": "Noida",
+   "tiles": 671,
+   "pop": 2022593.625,
+   "unserved": 156.0
+  }
+ ],
+ "place_counts": {
+  "food": 21758,
+  "office": 3839,
+  "coaching": 3744,
+  "college": 2997,
+  "night": 1673,
+  "pg": 1083,
+  "premium": 400
+ }
+}

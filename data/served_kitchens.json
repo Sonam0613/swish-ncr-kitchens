@@ -1,0 +1,114 @@
+{
+ "kitchens": [
+  {
+   "area": "Shakti Nagar",
+   "city": "Delhi",
+   "lat": 28.6793,
+   "lon": 77.1945
+  },
+  {
+   "area": "East of Kailash",
+   "city": "Delhi",
+   "lat": 28.557,
+   "lon": 77.2446
+  },
+  {
+   "area": "Janakpuri",
+   "city": "Delhi",
+   "lat": 28.6219,
+   "lon": 77.0875
+  },
+  {
+   "area": "Golf Course Road (Sector 53-54)",
+   "city": "Gurugram",
+   "lat": 28.4418,
+   "lon": 77.104
+  },
+  {
+   "area": "Sushant Lok I",
+   "city": "Gurugram",
+   "lat": 28.4642,
+   "lon": 77.0767
+  },
+  {
+   "area": "Udyog Vihar",
+   "city": "Gurugram",
+   "lat": 28.4992,
+   "lon": 77.0845
+  },
+  {
+   "area": "Sector 24 (DLF Phase 3)",
+   "city": "Gurugram",
+   "lat": 28.4945,
+   "lon": 77.1013
+  },
+  {
+   "area": "Sector 14",
+   "city": "Gurugram",
+   "lat": 28.4738,
+   "lon": 77.0472
+  },
+  {
+   "area": "Sector 38",
+   "city": "Gurugram",
+   "lat": 28.4351,
+   "lon": 77.0404
+  },
+  {
+   "area": "Sector 104",
+   "city": "Noida",
+   "lat": 28.54,
+   "lon": 77.372
+  },
+  {
+   "area": "Sector 126",
+   "city": "Noida",
+   "lat": 28.543,
+   "lon": 77.332
+  },
+  {
+   "area": "Sector 141",
+   "city": "Noida",
+   "lat": 28.501,
+   "lon": 77.419
+  },
+  {
+   "area": "Vasundhara",
+   "city": "Ghaziabad",
+   "lat": 28.662,
+   "lon": 77.3733
+  },
+  {
+   "area": "Vaishali",
+   "city": "Ghaziabad",
+   "lat": 28.6472,
+   "lon": 77.3347
+  },
+  {
+   "area": "Sihani",
+   "city": "Ghaziabad",
+   "lat": 28.655,
+   "lon": 77.455
+  }
+ ],
+ "kitchen_counts": {
+  "Delhi": 5,
+  "Gurugram": 14,
+  "Noida": 7,
+  "Ghaziabad": 4,
+  "Faridabad": 0
+ },
+ "protect": {
+  "East of Kailash": [
+   1,
+   9
+  ],
+  "Sector 38": [
+   7
+  ],
+  "Sushant Lok I": [
+   8
+  ]
+ },
+ "protect_km": 3.5
+}

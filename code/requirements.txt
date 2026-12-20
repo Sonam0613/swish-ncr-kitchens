@@ -1,0 +1,6 @@
+numpy
+pandas
+pyarrow
+h3>=4
+shapely>=2
+rasterio

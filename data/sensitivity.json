@@ -1,0 +1,31 @@
+{
+ "runs": 500,
+ "range": "each weight x U(0.75, 1.25)",
+ "match_km": 1.5,
+ "stays_in_top10_pct": [
+  100,
+  100,
+  85,
+  100,
+  100,
+  85,
+  100,
+  100,
+  100,
+  76
+ ],
+ "top3_stay_in_top3_pct": [
+  100,
+  91,
+  58
+ ],
+ "drop_one_signal_sites_kept_of_10": {
+  "population": 9,
+  "offices": 7,
+  "students": 9,
+  "food_habit": 10,
+  "affluence": 9,
+  "nightlife": 9
+ },
+ "radius_1p5km_sites_kept_of_10": 8
+}
