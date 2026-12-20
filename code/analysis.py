@@ -20,8 +20,10 @@ WEIGHTS = {
     "offices":    0.20,  # weekday lunch, the biggest occasion
     "students":   0.15,  # colleges, coaching centres, PGs and hostels: no kitchen, late hours
     "food_habit": 0.15,  # cafes and QSRs: people here already pay for food
-    "affluence":  0.15,  # premium chains as a proxy for spending power
+    "affluence":  0.10,  # premium chains as a proxy for spending power
     "nightlife":  0.10,  # bars, pubs, lounges: late-night orders
+    "competitors": 0.05, # Blinkit Bistro / Zepto Cafe areas: proven quick-food demand. PARTIAL list (21 of ~100
+                         # outlets), and a missing name doesn't mean no outlet, so it only gets a small say
 }
 
 # ---- Likely-served kitchen areas (ESTIMATE). Areas from public sources, coordinates are locality centres. ----
@@ -44,6 +46,28 @@ KITCHENS = [
     ("Vaishali", "Ghaziabad", 28.6472, 77.3347),
     ("Sihani", "Ghaziabad", 28.6550, 77.4550),
 ]
+# ---- Competitor areas (PARTIAL). QuickCommerceMap's independent count of what the Bistro and Zepto Cafe apps
+# show publicly names only the top ~3 areas per city ("the areas with the most kitchens"), 21 areas in all,
+# out of about 53 Bistro kitchens and 44+ Zepto Cafes in NCR. Coordinates are locality centres (estimate).
+COMPETITORS = [
+    ("Bistro", "Karol Bagh", 28.6530, 77.1890), ("Bistro", "Lajpat Nagar", 28.5661, 77.2433),
+    ("Bistro", "Chittaranjan Park", 28.5388, 77.2492),
+    ("Bistro", "Sector 24, Gurugram", 28.4945, 77.1013), ("Bistro", "Sector 56, Gurugram", 28.4253, 77.0985),
+    ("Bistro", "Sector 62, Gurugram", 28.4077, 77.0824),
+    ("Bistro", "Sector 62, Noida", 28.6211, 77.3643), ("Bistro", "Sector 4, Noida", 28.5850, 77.3190),
+    ("Bistro", "Sector 45, Noida", 28.5510, 77.3530),
+    ("Bistro", "Indirapuram", 28.6400, 77.3680), ("Bistro", "Vaishali", 28.6472, 77.3347),
+    ("Bistro", "Gaur City", 28.6105, 77.4254),
+    ("Zepto Cafe", "Dilshad Garden", 28.6807, 77.3221), ("Zepto Cafe", "Ghitorni", 28.4935, 77.1490),
+    ("Zepto Cafe", "Kirti Nagar", 28.6533, 77.1418),
+    ("Zepto Cafe", "Palam Vihar", 28.5055, 77.0382), ("Zepto Cafe", "Nathupur", 28.4895, 77.0999),
+    ("Zepto Cafe", "Sector 38, Gurugram", 28.4351, 77.0404),
+    ("Zepto Cafe", "Bahlolpur, Noida", 28.6120, 77.3920), ("Zepto Cafe", "Sector 142, Noida", 28.4975, 77.4135),
+    ("Zepto Cafe", "Sector 117, Noida", 28.5800, 77.3960),
+    ("Zepto Cafe", "Gaur City", 28.6105, 77.4254), ("Zepto Cafe", "Crossing Republic", 28.6290, 77.4380),
+    ("Zepto Cafe", "Gyan Khand, Indirapuram", 28.6430, 77.3680),
+]
+COMP_RADIUS_KM = 1.5
 KITCHEN_COUNTS = {"Delhi": 5, "Gurugram": 14, "Noida": 7, "Ghaziabad": 4, "Faridabad": 0}
 
 # Plain locality names for the picked tiles (the auto-name is the nearest Overture neighbourhood point,
@@ -59,6 +83,7 @@ DISPLAY = {
     "883da11a9bfffff": "Gurugram Sector 28 - MG Road",
     "883da115edfffff": "South Extension - Andrews Ganj",
     "883da114d5fffff": "Preet Vihar - Laxmi Nagar",
+    "883da11623fffff": "Karol Bagh",
 }
 CONFIDENCE = {  # how sure I am that an area is really unserved, from how many of the city's kitchens I could place
     "Delhi": "Fairly sure (3 of 5 Delhi kitchens placed)",
@@ -192,6 +217,9 @@ def build():
         cells[k] = P[P.kind == k].groupby("h3").size().reindex(cells.index).fillna(0)
     cells["premium"] = P[P.premium].groupby("h3").size().reindex(cells.index).fillna(0)
     cells["commercial_share"] = commercial_share(cells)
+    cells["competitors"] = 0.0
+    for _, _, la, lo in COMPETITORS:   # named competitor areas within 1.5 km of the tile centre
+        cells["competitors"] += (km(cells.lat.values, cells.lon.values, la, lo) <= COMP_RADIUS_KM).astype(float)
     return cells, P
 
 
@@ -201,6 +229,7 @@ def signals(cells):
     S["offices"] = (norm(cells.office) + norm(cells.commercial_share)) / 2
     S["students"] = (norm(cells.college + cells.coaching) + norm(cells.pg)) / 2
     S["food_habit"] = norm(cells.food)
+    S["competitors"] = norm(cells.competitors)
     S["affluence"] = norm(cells.premium)
     S["nightlife"] = norm(cells.night)
     return S
@@ -302,6 +331,7 @@ def main():
             "food": int((near.kind == "food").sum()),
             "premium": int(near.premium.sum()),
             "night": int((near.kind == "night").sum()),
+            "competitors": [f"{b} {a}" for b, a, la2, lo2 in COMPETITORS if km(lat, lon, la2, lo2) <= COMP_RADIUS_KM],
         }
         sig = f[[f"s_{k}" for k in WEIGHTS]].mean().rename(lambda s: s[2:]).round(3).to_dict()
         sites.append({
@@ -363,7 +393,8 @@ def main():
               open("data/sites.json", "w"), indent=1, ensure_ascii=False)
     json.dump(sens, open("data/sensitivity.json", "w"), indent=1)
     json.dump({"kitchens": [dict(zip(["area", "city", "lat", "lon"], k)) for k in KITCHENS],
-               "kitchen_counts": KITCHEN_COUNTS, "protect": protect, "protect_km": PROTECT_KM}, open("data/served_kitchens.json", "w"), indent=1)
+               "kitchen_counts": KITCHEN_COUNTS,
+               "competitors": [dict(zip(["brand", "area", "lat", "lon"], k)) for k in COMPETITORS], "protect": protect, "protect_km": PROTECT_KM}, open("data/served_kitchens.json", "w"), indent=1)
     for s in sites:
         print(s["rank"], s["name"], s["city"], s["unserved_demand"], s["counts"], s["nearest_kitchen"], s["stays_in_top10_pct"])
     print(sens); print(protect)

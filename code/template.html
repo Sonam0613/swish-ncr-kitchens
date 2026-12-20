@@ -95,9 +95,12 @@ th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px sol
 th{background:var(--cream);font-weight:700;font-size:14px}
 tr:last-child td{border-bottom:0}
 .tw{overflow-x:auto;border-radius:14px}
-.wbar{display:flex;height:34px;border-radius:12px;overflow:hidden;margin:14px 0 6px;border:2px solid var(--ink)}
-.wbar span{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--ink);border-right:2px solid var(--ink);white-space:nowrap;overflow:hidden}
-.wbar span:last-child{border-right:0}
+.wbar{display:grid;grid-template-columns:max-content minmax(0,1fr) 3.2em;gap:8px 12px;align-items:center;margin:16px 0 14px;max-width:640px}
+.wbar .n{font-weight:700;font-size:15px}
+.wbar .t{height:18px;background:var(--cream);border-radius:9px;overflow:hidden}
+.wbar .t i{display:block;height:100%;background:var(--green);border-radius:9px}
+.wbar .t i.p{background:repeating-linear-gradient(45deg,var(--green) 0 4px,#8FD9A8 4px 8px)}
+.wbar b{font:800 16px "Bricolage Grotesque";font-variant-numeric:tabular-nums}
 details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0}
 details summary{cursor:pointer;font-weight:700}
 details[open] summary{margin-bottom:10px}
@@ -250,9 +253,9 @@ footer a{color:var(--yellow)}
 <section id="answer">
   <div class="step"><b>1</b>The answer up front</div>
   <h2>If I could open three kitchens tomorrow, I'd put them here.</h2>
-  <p class="lead">I scored every small area of Delhi NCR on who lives and works there, then picked the spots that hold the most demand Swish doesn't seem to reach today. The top three are all in Delhi - two in South Delhi and one in CP. The rest of the page shows how I got there.</p>
+  <p class="lead">I scored every small area of Delhi NCR on who lives and works there, then picked the spots that hold the most demand Swish doesn't seem to reach today. South Delhi comes out on top, followed by two Noida office hubs - and in all three, Blinkit Bistro already has kitchens nearby. The rest of the page shows how I got there.</p>
   <div class="grid3 top3" id="top3"></div>
-  <p class="small" style="margin-top:14px">"Unserved" means more than 1 km from every kitchen area I could find in public sources. That's an estimate - Swish's real kitchen list isn't public.</p>
+  <p class="small" style="margin-top:14px">"Unserved" means more than 1 km from every kitchen area I could find in public sources. That's an estimate - Swish's real kitchen list isn't public. I could only place 3 of Swish's 7 Noida kitchens, so #2 and #3 need checking first. If either turns out to be served already, the next in line is <b>Connaught Place</b> (#4), which isn't serviceable today: <span id="cpLine"></span></p>
   <div class="card" style="margin-top:14px;border-left:6px solid var(--yellow)">
     <h4>And until those kitchens open</h4>
     <p style="margin:0">The kitchen I'd watch first is the one I placed in <b id="protectName">East of Kailash</b>. It's the closest known kitchen to two of my top sites, so people at the edge of its zone are probably already trying to order from it. That's where I'd start the "protect the bestsellers" rule in <a href="#until">section 6</a>: at peak hours, hide slow items, keep capacity for the top dishes and pause new launches.</p>
@@ -289,7 +292,7 @@ footer a{color:var(--yellow)}
   <div class="chain">
     <div><h4>Who orders</h4><p>People short on time or without a kitchen: office lunch, students and PG residents, busy well-off homes at dinner, late-night crowds.</p></div>
     <div><h4>What to look for</h4><p>Lots of people, offices, colleges and PGs, an existing habit of paying for cafes and fast food, money to spend, late-night activity.</p></div>
-    <div><h4>How I measured it</h4><p>Six public signals, counted in small equal tiles of the map, ranked and added up with weights.</p></div>
+    <div><h4>How I measured it</h4><p>Seven public signals, counted in small equal tiles of the map, ranked and added up with weights.</p></div>
     <div><h4>Where it points</h4><p>A demand score for every tile, then the 1 km spots with the most demand that no kitchen seems to reach.</p></div>
   </div>
   <div class="who">
@@ -299,23 +302,26 @@ footer a{color:var(--yellow)}
     <div class="card"><h4>Late-night crowds</h4><p class="small">Bars, pubs and nightlife streets keep demand going after the kitchens' quiet hours.</p></div>
   </div>
 
-  <h3 style="margin-top:26px">The six signals</h3>
-  <p>For each signal: what it is, why it predicts quick-food demand, where I got it, and what it can't tell me.</p>
+  <h3 style="margin-top:26px">The seven signals</h3>
+  <p>For each signal: what it is, why it predicts quick-food demand, where I got it, and what it can't tell me. There are seven - the competitor one is partial.</p>
   <div class="tw"><table>
     <tr><th>Signal</th><th>Why it predicts demand</th><th>What I counted (source)</th><th>Its limits</th></tr>
     <tr><td><b>People</b></td><td>More people nearby means more possible orders.</td><td>How many people live in each tile, from Meta's High Resolution Settlement Layer, a 30 m population map [<a href="#d2">D2</a>].</td><td>It's a modelled estimate from census and satellite data, and counts where people sleep, not where they work.</td></tr>
     <tr><td><b>Offices</b></td><td>Office lunch is one of the biggest occasions.</td><td>Office, IT and coworking places, plus the share of the tile mapped as commercial land in OpenStreetMap [<a href="#d1">D1</a>].</td><td>Many offices aren't listed, so big business parks look smaller than they are.</td></tr>
     <tr><td><b>Students and PGs</b></td><td>No kitchen, order often, order late.</td><td>Colleges, universities and coaching centres, plus PGs, hostels and co-living places (by category or "PG"/"hostel" in the name) [<a href="#d1">D1</a>].</td><td>Most PGs aren't on any map. This undercounts, but evenly across the region.</td></tr>
     <tr><td><b>Food habit</b></td><td>People here already pay for snacks and meals.</td><td>Cafes, restaurants, fast food, bakeries and coffee shops [<a href="#d1">D1</a>].</td><td>Counts places, not how busy they are.</td></tr>
+    <tr><td><b>Competitors</b> <span class="est">partial</span></td><td>Blinkit Bistro and Zepto Cafe open kitchens where they've seen demand, so their presence is a hint that the demand is proven.</td><td>Tiles within 1.5 km of 24 named Bistro and Zepto Cafe areas (21 places), from an independent public count of what their apps show [<a href="#s12">12</a>].</td><td>Only the top 3 areas per city are named - about a quarter of their roughly 100 NCR outlets. A missing name doesn't mean no outlet, so this only adds, never subtracts, and gets a small weight.</td></tr>
     <tr><td><b>Affluence</b> <span class="est">proxy</span></td><td>More money to spend on convenience, and more repeat orders.</td><td>Premium cafe and restaurant chains - Starbucks, Blue Tokai, Third Wave, Costa, Theobroma, Smoke House Deli and similar [<a href="#d1">D1</a>].</td><td>A proxy, not income. I couldn't find public income or property-price data at this level of detail that I could use freely.</td></tr>
     <tr><td><b>Nightlife</b></td><td>Late-night orders.</td><td>Bars, pubs, lounges and clubs [<a href="#d1">D1</a>].</td><td>No public data on opening hours, so "24 hours" places couldn't be counted.</td></tr>
   </table></div>
-  <details><summary>Why I left out competitor locations</summary>
-    <p>Zepto Cafe, Blinkit Bistro and Swiggy Snacc open where they've seen demand, so I wanted their locations as a hint. But I couldn't find their NCR outlets publicly at locality level - launch news only says "some areas of Gurugram" or "Noida and Gurugram" [<a href="#s9">9</a>, <a href="#s10">10</a>], the only way to get exact spots is from the apps, and I didn't want to scrape apps against their terms. The picture has also moved a lot: Zepto Cafe shut 44 stores in North India in 2025 and Snacc closed in February 2026 [<a href="#s11">11</a>, <a href="#s2">2</a>]. So I left this signal out and gave its weight to affluence.</p>
+  <details><summary>How I found competitor locations (and why it's only partial)</summary>
+    <p>Zepto Cafe, Blinkit Bistro and Swiggy Snacc open where they've seen demand, so I wanted their locations as a hint. Launch news only says things like "some areas of Gurugram" or "Noida and Gurugram" [<a href="#s9">9</a>, <a href="#s10">10</a>], and I didn't want to scrape Google Maps or the apps against their terms. I checked the public map data I already had (Overture and OpenStreetMap): it has almost no entries for these brands, because they're delivery-only kitchens with no shopfront.</p>
+    <p>What I did find is the same independent public count I used for Swish's kitchens [<a href="#s12">12</a>]. For each city it gives the number of Bistro kitchens and Zepto Cafes the apps show (Bistro: Delhi 20, Gurugram 20, Noida 10, Ghaziabad 3; Zepto Cafe: Delhi 17+, Gurugram 11+, Noida 10+, Ghaziabad 6+) and names the three areas with the most of them. That's 24 named areas, 21 distinct places, which I placed at their locality centres <span class="est">estimate</span>. Snacc closed in February 2026 [<a href="#s2">2</a>] and Zepto Cafe shut 44 North India stores in 2025 [<a href="#s11">11</a>], so I only used the two that are still running.</p>
+    <p>Because only the busiest areas are named, the signal only <b>adds</b> to a tile near a named area, and never counts against a tile with no name nearby. I gave it 5%, not the 15% I'd give a full list. It still matters: it moves the two Noida office hubs up, because Bistro names Sector 62 and Sector 4 there. I also show the competitor areas on the map so you can judge for yourself.</p>
   </details>
 
   <h3 style="margin-top:26px">Adding them up - and why each weight is what it is</h3>
-  <p>First I <b>ranked every tile on each signal</b>, from 0 (the lowest in NCR) to 1 (the highest). Ranking puts all six on the same footing, so a 20% weight really means 20% of the say, and one extreme place (CP has hundreds of restaurants) can't squash everyone else. Then I added them up with these weights:</p>
+  <p>First I <b>ranked every tile on each signal</b>, from 0 (the lowest in NCR) to 1 (the highest). Ranking puts all seven on the same footing, so a 20% weight really means 20% of the say, and one extreme place (CP has hundreds of restaurants) can't squash everyone else. Then I added them up with these weights:</p>
   <div class="wbar" id="wbar"></div>
   <div class="tw"><table id="wtable"></table></div>
   <details><summary>I tested whether my answer changes if I'm a bit wrong about the weights</summary><div id="sensText"></div></details>
@@ -337,14 +343,16 @@ footer a{color:var(--yellow)}
         <div class="row"><span class="sw" style="background:var(--yellow);border-radius:50% 50% 50% 3px"></span>Recommended site, with its 1 km circle</div>
         <div class="row"><span class="sw" style="background:var(--ink);width:14px;height:14px;border-radius:4px"></span>Kitchen area from public sources</div>
         <div class="row"><span class="sw" style="background:var(--yellow);border-radius:6px;text-align:center;font:800 11px 'Bricolage Grotesque';line-height:13px">!</span>"Protect bestsellers here first"</div>
+        <div class="row"><span class="sw" style="background:#fff;border:2.5px solid #7A4FD0;border-radius:50%;width:16px;height:16px"></span>Bistro or Zepto Cafe area <span class="est">partial</span></div>
       </div>
       <div class="card toggles">
         <label><input type="checkbox" id="tScore" checked> Demand score</label>
         <label><input type="checkbox" id="tServed" checked> Likely served areas</label>
         <label><input type="checkbox" id="tSites" checked> Recommended sites</label>
         <label><input type="checkbox" id="tKit" checked> Kitchens</label>
+        <label><input type="checkbox" id="tComp" checked> Competitor areas</label>
       </div>
-      <div class="card" id="info"><h4>Click a tile or a pin</h4><p class="small" style="margin:0">You'll see its six signals, the counts behind them, and where it ranks in NCR.</p></div>
+      <div class="card" id="info"><h4>Click a tile or a pin</h4><p class="small" style="margin:0">You'll see its seven signals, the counts behind them, and where it ranks in NCR.</p></div>
     </div>
   </div>
   <p class="small" style="margin-top:10px">Likely-served areas are a 1 km circle around each kitchen area I found publicly: Swish's own Gurugram launch post and news [<a href="#s5">5</a>, <a href="#s6">6</a>], and an independent count of kitchens shown in the public app [<a href="#s7">7</a>]. That count has 30 NCR kitchens, but only names the areas for 15 of them, so the grey shows less coverage than there really is - especially in Gurugram.</p>
@@ -457,6 +465,7 @@ footer a{color:var(--yellow)}
     <div><div><h4>What I did</h4><p>Split it into <span id="nTiles"></span> small equal tiles - Uber's H3 hexagons at resolution 8, about 0.74 km² each.</p></div><div><h4>Why</h4><p>Equal tiles compare every area fairly. Wards and pin codes vary hugely in size. One tile plus its six neighbours is about a 1 km circle, which is a kitchen's reach.</p></div></div>
     <div><div><h4>What I did</h4><p>Added up population from Meta's 30 m High Resolution Settlement Layer into each tile.</p></div><div><h4>Why</h4><p>I planned to use WorldPop, as in my Bengaluru study, but couldn't download it when I built this. Meta's layer is a comparable public population map at a finer grid.</p></div></div>
     <div><div><h4>What I did</h4><p>Counted places in each tile from Overture Maps (release 2026-12-16): offices, colleges and coaching centres, PGs and hostels, cafes and restaurants, premium chains and bars. Dropped listings with low confidence (under 0.4) and closed ones. Added the share of each tile that OpenStreetMap marks as commercial land.</p></div><div><h4>Why</h4><p>Overture combines OpenStreetMap with other open place lists in one free download, which gives far more cafes and offices than OpenStreetMap alone. The confidence cut removes junk and duplicate listings.</p></div></div>
+    <div><div><h4>What I did</h4><p>Placed 21 Blinkit Bistro and Zepto Cafe areas from a public independent count, and gave every tile within 1.5 km of them a competitor signal <span class="est">partial</span>.</p></div><div><h4>Why</h4><p>Competitor kitchens show proven demand. The count names only the top 3 areas per city, so I used it as a small add-on, not a full signal. I checked map listings first, and they had almost nothing for these brands.</p></div></div>
     <div><div><h4>What I did</h4><p>Ranked every tile on each signal from 0 to 1 and added them with the weights in section 3.</p></div><div><h4>Why</h4><p>Raw counts are very lopsided - a few tiles have hundreds of restaurants and most have none - so ranking stops one signal drowning the others. My first try used raw counts and East Delhi's dense housing won on population alone, which didn't match who actually orders.</p></div></div>
     <div><div><h4>What I did</h4><p>Marked tiles within 1 km of a public kitchen area as "likely served" <span class="est">estimate</span>.</p></div><div><h4>Why</h4><p>Swish's kitchen list isn't public. Public reports say kitchens serve about 1 km [<a href="#s1">1</a>, <a href="#s3">3</a>], so I used that.</p></div></div>
     <div><div><h4>What I did</h4><p>Picked 10 sites greedily: best 1 km area of unserved demand, remove it, repeat.</p></div><div><h4>Why</h4><p>Simple to explain, and it stops two picks landing on the same streets. A greedy pick is usually close to the best possible set for this kind of problem.</p></div></div>
@@ -478,15 +487,16 @@ footer a{color:var(--yellow)}
     <li id="s9">[9] Inc42, "Blinkit Launches New App 'Bistro' To Take On Zepto Cafe", 12 Dec 2024 - <a href="https://inc42.com/buzz/blinkit-launches-new-app-bistro-to-take-on-zepto-cafe">link</a></li>
     <li id="s10">[10] Business Today, "After Bengaluru, Swiggy's SNACC app hits the streets in Noida and Gurugram", 14 Apr 2025 - <a href="https://www.businesstoday.in/amp/technology/news/story/after-bengaluru-swiggys-snacc-app-hits-the-streets-in-noida-and-gurugram-471938-2025-04-14">link</a></li>
     <li id="s11">[11] Business Today, "Zepto Cafe halts ops in 44 stores in these North Indian cities", 24 May 2025 - <a href="https://www.businesstoday.in/amp/technology/news/story/zepto-cafe-halts-ops-in-44-stores-in-these-north-indian-cities-amid-supply-staffing-issues-477638-2025-05-24">link</a></li>
+    <li id="s12">[12] QuickCommerceMap, independent counts of Blinkit Bistro and Zepto Cafe kitchens shown in their public apps, with the top areas named: Bistro <a href="https://quickcommercemap.com/food/blinkit-bistro/delhi">Delhi</a>, <a href="https://quickcommercemap.com/food/blinkit-bistro/gurgaon">Gurgaon</a>, <a href="https://quickcommercemap.com/food/blinkit-bistro/noida">Noida</a>, <a href="https://quickcommercemap.com/food/blinkit-bistro/ghaziabad">Ghaziabad</a>; Zepto Cafe <a href="https://quickcommercemap.com/food/zepto-cafe/delhi">Delhi</a>, <a href="https://quickcommercemap.com/food/zepto-cafe/gurgaon">Gurgaon</a>, <a href="https://quickcommercemap.com/food/zepto-cafe/noida">Noida</a>, <a href="https://quickcommercemap.com/food/zepto-cafe/ghaziabad">Ghaziabad</a>. Read Dec 2026.</li>
   </ul>
   <h4>Data</h4>
   <ul class="src">
     <li id="d1">[D1] Overture Maps Foundation, release 2026-12-16.0: places (CDLA Permissive 2.0) and land use (from OpenStreetMap, © OpenStreetMap contributors, ODbL) and boundaries - <a href="https://docs.overturemaps.org/">docs</a></li>
     <li id="d2">[D2] Meta Data for Good, High Resolution Settlement Layer, total population (CC BY 4.0), from the AWS Open Data registry - <a href="https://registry.opendata.aws/dataforgood-fb-hrsl/">link</a></li>
-    <li>H3 hexagon grid by Uber - <a href="https://h3geo.org/">h3geo.org</a> · Map: <a href="https://leafletjs.com/">Leaflet</a>, base map © <a href="https://carto.com/attributions">CARTO</a>, © OpenStreetMap contributors</li>
+    <li>H3 hexagon grid by Uber - <a href="https://h3geo.org/">h3geo.org</a> · Map: <a href="https://leafletjs.com/">Leaflet</a>, base map © <a href="https://www.esri.com/">Esri</a>, HERE, Garmin, © OpenStreetMap contributors</li>
   </ul>
   <h4>What's estimated</h4>
-  <p>Everything about kitchen locations (which areas are served), the affluence proxy, and every number in the capacity model. None of it is Swish's internal data.</p>
+  <p>Everything about kitchen locations (which areas are served), competitor areas, the affluence proxy, and every number in the capacity model. None of it is Swish's internal data.</p>
 </section>
 
 <!-- 9 -->
@@ -497,6 +507,7 @@ footer a{color:var(--yellow)}
     <div class="card"><h4>Limits</h4>
       <p><b>It's outside-in.</b> I used public data only. I don't know Swish's real kitchen locations, orders, prep times or menus.</p>
       <p><b>Coverage is a guess.</b> I could place 15 of about 30 NCR kitchens, and only to a locality centre. Gurugram is the weakest (6 of 14), so the two Gurugram sites need checking before anything else.</p>
+      <p><b>Competitors are partial.</b> I could only name about a quarter of Bistro and Zepto Cafe outlets, so areas near their unnamed outlets get no credit.</p>
       <p><b>Place lists are uneven.</b> Offices and PGs are undercounted everywhere. Areas where people list businesses online more look busier.</p>
       <p><b>Straight-line 1 km.</b> Real delivery zones follow roads, gates and flyovers, so a 1 km circle can be generous or tight.</p>
       <p><b>Demand isn't orders.</b> A high score means the right kind of people are there, not that they'd order from Swish. Rent, kitchen space and rider supply matter too, and I didn't look at them.</p>
@@ -520,14 +531,15 @@ const D = __DATA__;
 const $ = s => document.querySelector(s);
 const fmt = n => Math.round(n).toLocaleString('en-IN');
 const S = D.sites.sites, W = D.sites.weights, SENS = D.sens;
-const WN = {population:'People',offices:'Offices',students:'Students and PGs',food_habit:'Food habit',affluence:'Affluence',nightlife:'Nightlife'};
+const WN = {population:'People',offices:'Offices',students:'Students and PGs',food_habit:'Food habit',affluence:'Affluence',nightlife:'Nightlife',competitors:'Competitors'};
 const WWHY = {
   population:'Without people there are no orders at all, so it gets the most say. Not the majority, though, because dense housing alone doesn\'t mean quick-food orders.',
   offices:'Lunch is one of the two biggest occasions now, and office workers are the clearest lunch customers.',
   students:'Students and PG residents order often and late, but they\'re a smaller group and spend less per order.',
   food_habit:'If people already pay for cafes and fast food, they\'re used to paying for convenience. It\'s the most direct "habit" signal.',
-  affluence:'Money to spend drives repeat orders and basket size. It got the 15% that I meant for competitor locations, since both point to proven spending.',
-  nightlife:'Late night matters, but public reports say it\'s now smaller than lunch and dinner, so it gets the least.'
+  affluence:'Money to spend drives repeat orders and basket size. It\'s a proxy, so it gets less than the direct signals.',
+  nightlife:'Late night matters, but public reports say it\'s now smaller than lunch and dinner.',
+  competitors:'Proven quick-food demand, but my list is partial (about a quarter of outlets), so it gets the smallest say. With a full list I\'d give it 15%.'
 };
 const TYPE = {office:'Office lunch',affluent:'Affluent homes and evenings',student:'Students and PGs',family:'Mixed families'};
 const RAMP = ['#FBF1DC','#E4EEC3','#BFE0A6','#86CB8C','#43AC6E','#187A4B'];
@@ -536,7 +548,7 @@ const rampCol = p => RAMP[BINS.filter(b => p >= b).length];
 
 /* 1. top three */
 $('#top3').innerHTML = S.slice(0,3).map(s => `<div class="card"><span class="rank">Site #${s.rank}</span>
-  <h3>${s.display}</h3><p>${oneLine(s)}</p><p class="small" style="margin:0">Nearest kitchen I could place: ${s.nearest_kitchen.name}, ${s.nearest_kitchen.km} km away.</p></div>`).join('');
+  <h3>${s.display}</h3><p>${s.one}</p><p class="small" style="margin:0">Nearest kitchen I could place: ${s.nearest_kitchen.name}, ${s.nearest_kitchen.km} km away.</p></div>`).join('');
 function oneLine(s){
   const c = s.counts;
   if (s.rank===1) return `Affluent South Delhi homes with ${c.food} cafes and restaurants and ${c.premium} premium chains within 1 km, and no kitchen within 1 km - I'd expect strong dinner demand.`;
@@ -546,26 +558,31 @@ function oneLine(s){
 }
 
 /* 3. weights */
-const WC = {population:'#2DBE60',offices:'#8FD9A8',students:'#FFE14D',food_habit:'#FFF0A3',affluence:'#C9F0D6',nightlife:'#FBF1DC'};
-$('#wbar').innerHTML = Object.entries(W).map(([k,v]) => `<span style="width:${v*100}%;background:${WC[k]}" title="${WN[k]} ${v*100}%">${WN[k]} ${Math.round(v*100)}%</span>`).join('');
+const WC = {population:'#2DBE60',offices:'#8FD9A8',students:'#FFE14D',food_habit:'#FFF0A3',affluence:'#C9F0D6',nightlife:'#FBF1DC',competitors:'#E4D9F7'};
+const wmax = Math.max(...Object.values(W));
+$('#wbar').innerHTML = Object.entries(W).map(([k,v]) => `<span class="n">${WN[k]}</span><span class="t" role="img" aria-label="${WN[k]} ${Math.round(v*100)}%"><i class="${k==='competitors'?'p':''}" style="width:${v/wmax*100}%"></i></span><b>${Math.round(v*100)}%</b>`).join('');
 $('#wtable').innerHTML = '<tr><th>Signal</th><th>Weight</th><th>Why this weight</th></tr>' + Object.entries(W).map(([k,v]) => `<tr><td><b>${WN[k]}</b></td><td>${Math.round(v*100)}%</td><td>${WWHY[k]}</td></tr>`).join('');
 const st = SENS.stays_in_top10_pct, t3 = SENS.top3_stay_in_top3_pct, dr = SENS.drop_one_signal_sites_kept_of_10;
 const solid = st.filter(x => x >= 95).length;
 $('#sensText').innerHTML = `<p>I re-ran the whole thing ${SENS.runs} times, each time nudging every weight up or down by a random amount of up to 25%. A site "stays" if a pick lands within 1.5 km of it.</p>
-<p><b>${solid} of my 10 sites stayed in the top 10 in at least 95% of the runs.</b> The least steady are ${S.map((s,i)=>[s,st[i]]).filter(x=>x[1]<95).map(x=>`${x[0].display} (${x[1]}%)`).join(', ')}. Site #1 stayed in the top 3 in ${t3[0]}% of runs, #2 in ${t3[1]}% and #3 in ${t3[2]}% - so the first two are firm and the third is the closest call.</p>
+<p><b>${solid} of my 10 sites stayed in the top 10 in at least 95% of the runs.</b> The least steady are ${S.map((s,i)=>[s,st[i]]).filter(x=>x[1]<95).map(x=>`${x[0].display} (${x[1]}%)`).join(', ')}. Site #1 stayed in the top 3 in ${t3[0]}% of runs, #2 in ${t3[1]}% and #3 in ${t3[2]}% ${t3.every(x=>x>=95) ? ' - so the top three are firm.' : ' - the lower the number, the closer the call.'}</p>
 <p>Dropping one signal completely keeps between ${Math.min(...Object.values(dr))} and ${Math.max(...Object.values(dr))} of the 10 sites. Using a 1.5 km kitchen radius instead of 1 km keeps ${SENS.radius_1p5km_sites_kept_of_10} of 10.</p>`;
 $('#nTiles').textContent = fmt(D.tiles.length);
+const cp = S.find(x => x.display==='Connaught Place'); if (cp) $('#cpLine').textContent = `${cp.counts.food} cafes and restaurants, ${cp.counts.night} bars and ${cp.counts.offices} offices within 1 km.`;
 
 /* 4. map */
 const map = L.map('map', {preferCanvas:true, zoomSnap:.25, scrollWheelZoom:false});
 map.fitBounds(L.latLngBounds(D.sites.sites.map(s => [s.lat, s.lon])).pad(0.12));
 map.createPane('labels'); map.getPane('labels').style.zIndex = 450; map.getPane('labels').style.pointerEvents='none';
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {attribution:'© OpenStreetMap contributors © CARTO', subdomains:'abcd', maxZoom:18}).addTo(map);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png', {pane:'labels', subdomains:'abcd', maxZoom:18}).addTo(map);
+const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+const baseL = L.tileLayer(ESRI+'World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {attribution:'Base map © Esri, HERE, Garmin, © OpenStreetMap contributors', maxZoom:16}).addTo(map);
+const refL = L.tileLayer(ESRI+'World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {pane:'labels', maxZoom:16}).addTo(map);
+let tileErr = 0; // if the base map can't load, drop it: the hex map still works on its own
+[baseL, refL].forEach(l => l.on('tileerror', () => { if (++tileErr > 12) { map.removeLayer(baseL); map.removeLayer(refL); } }));
 map.on('focus', () => map.scrollWheelZoom.enable());
 $('#ramp').innerHTML = RAMP.map(c => `<i style="background:${c}"></i>`).join('');
 const dec = v => { const p=[]; for(let i=0;i<v.length;i+=2) p.push([28.3+v[i]/1e4, 76.8+v[i+1]/1e4]); return p; };
-const scoreL = L.layerGroup(), servedL = L.layerGroup(), sitesL = L.layerGroup(), kitL = L.layerGroup();
+const scoreL = L.layerGroup(), servedL = L.layerGroup(), sitesL = L.layerGroup(), kitL = L.layerGroup(), compL = L.layerGroup();
 const svgR = L.svg({padding:.5});
 const KEYS = Object.keys(W);
 D.tiles.forEach(t => {
@@ -586,7 +603,7 @@ function showTile(t){
 function showSite(s){
   const c = s.counts;
   $('#info').innerHTML = `<span class="rank">Site #${s.rank}</span><h4 style="margin-top:10px">${s.display}</h4><p class="small">${s.city} · ${TYPE[s.type]} · ${s.confidence}</p>
-   <div class="kv"><span>People (7 tiles)</span><b>${fmt(c.population)}</b><span>Offices</span><b>${c.offices}</b><span>Colleges + coaching</span><b>${c.colleges + c.coaching}</b><span>PGs and hostels</span><b>${c.pgs}</b><span>Cafes and restaurants</span><b>${c.food}</b><span>Premium chains</span><b>${c.premium}</b><span>Bars and lounges</span><b>${c.night}</b><span>Nearest kitchen</span><b>${s.nearest_kitchen.km} km</b></div>
+   <div class="kv"><span>People (7 tiles)</span><b>${fmt(c.population)}</b><span>Offices</span><b>${c.offices}</b><span>Colleges + coaching</span><b>${c.colleges + c.coaching}</b><span>PGs and hostels</span><b>${c.pgs}</b><span>Cafes and restaurants</span><b>${c.food}</b><span>Premium chains</span><b>${c.premium}</b><span>Bars and lounges</span><b>${c.night}</b><span>Nearest kitchen</span><b>${s.nearest_kitchen.km} km</b></div>${c.competitors.length?`<p class="small" style="margin:8px 0 0">Competitor areas within 1.5 km: ${c.competitors.join(', ')}</p>`:''}
    <p class="small" style="margin:8px 0 0">Place counts are within 1 km of the pin. <a href="#site${s.rank}">Read the full case ↓</a></p>`;
 }
 S.forEach(s => {
@@ -603,8 +620,12 @@ D.kitchens.kitchens.forEach(k => {
    .on('click', () => { $('#info').innerHTML = `<h4>${k.area}, ${k.city}</h4><p class="small">A kitchen area named in public sources. I placed it at the locality centre <span class="est">estimate</span>.</p>${p ? `<p><span class="tag y">Protect bestsellers here first</span></p><p class="small">It's the nearest known kitchen to site${p.length>1?'s':''} #${p.join(', #')}, within ${D.kitchens.protect_km} km, so it's likely getting overflow orders from the unserved area next door.</p>` : ''}`; })
    .addTo(kitL);
 });
-sitesL.addTo(map); kitL.addTo(map);
-[['#tScore',scoreL],['#tServed',servedL],['#tSites',sitesL],['#tKit',kitL]].forEach(([id,l]) => $(id).addEventListener('change', e => e.target.checked ? l.addTo(map) : map.removeLayer(l)));
+const CB = {};
+D.kitchens.competitors.forEach(c => { const k = c.lat+','+c.lon; (CB[k] = CB[k] || {lat:c.lat, lon:c.lon, area:c.area, brands:[]}).brands.push(c.brand); });
+Object.values(CB).forEach(c => L.circleMarker([c.lat,c.lon], {radius:7, color:'#7A4FD0', weight:2.5, fillColor:'#fff', fillOpacity:1})
+  .bindTooltip(`${c.brands.join(' + ')}: ${c.area} (one of its top areas by kitchen count)`, {className:'lab', direction:'top'}).addTo(compL));
+compL.addTo(map); sitesL.addTo(map); kitL.addTo(map);
+[['#tScore',scoreL],['#tServed',servedL],['#tSites',sitesL],['#tKit',kitL],['#tComp',compL]].forEach(([id,l]) => $(id).addEventListener('change', e => e.target.checked ? l.addTo(map) : map.removeLayer(l)));
 const pnames = Object.entries(PROT).map(([k,v]) => `<b>${k}</b> (next to site${v.length>1?'s':''} #${v.join(', #')})`);
 $('#protectList').innerHTML = pnames.join(', '); $('#pkm').textContent = D.kitchens.protect_km;
 
@@ -619,7 +640,7 @@ $('#siteList').innerHTML = S.map((s,i) => {
    <dt>Why unserved</dt><dd>${s.text.unserved}</dd>
    <dt>Orders to expect</dt><dd>${s.text.orders}</dd>
    <dt>Launch menu</dt><dd><b>${s.menu[0]}:</b> ${s.menu[1]}</dd></dl>
-   <div class="chips"><span class="chip"><b>${fmt(c.population)}</b> people (7 tiles)</span><span class="chip"><b>${c.offices}</b> offices</span><span class="chip"><b>${c.colleges}</b> colleges</span><span class="chip"><b>${c.coaching}</b> coaching centres</span><span class="chip"><b>${c.pgs}</b> PGs/hostels</span><span class="chip"><b>${c.food}</b> cafes and restaurants</span><span class="chip"><b>${c.premium}</b> premium chains</span><span class="chip"><b>${c.night}</b> bars and lounges</span></div>
+   <div class="chips"><span class="chip"><b>${fmt(c.population)}</b> people (7 tiles)</span><span class="chip"><b>${c.offices}</b> offices</span><span class="chip"><b>${c.colleges}</b> colleges</span><span class="chip"><b>${c.coaching}</b> coaching centres</span><span class="chip"><b>${c.pgs}</b> PGs/hostels</span><span class="chip"><b>${c.food}</b> cafes and restaurants</span><span class="chip"><b>${c.premium}</b> premium chains</span><span class="chip"><b>${c.night}</b> bars and lounges</span>${c.competitors.map(x=>`<span class="chip" style="background:#EFE8FB">${x} within 1.5 km</span>`).join('')}</div>
    <button data-r="${s.rank}">Show on map</button></div></article>`;
 }).join('');
 document.querySelectorAll('.site button').forEach(b => b.addEventListener('click', () => {

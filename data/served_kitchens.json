@@ -98,16 +98,165 @@
   "Ghaziabad": 4,
   "Faridabad": 0
  },
+ "competitors": [
+  {
+   "brand": "Bistro",
+   "area": "Karol Bagh",
+   "lat": 28.653,
+   "lon": 77.189
+  },
+  {
+   "brand": "Bistro",
+   "area": "Lajpat Nagar",
+   "lat": 28.5661,
+   "lon": 77.2433
+  },
+  {
+   "brand": "Bistro",
+   "area": "Chittaranjan Park",
+   "lat": 28.5388,
+   "lon": 77.2492
+  },
+  {
+   "brand": "Bistro",
+   "area": "Sector 24, Gurugram",
+   "lat": 28.4945,
+   "lon": 77.1013
+  },
+  {
+   "brand": "Bistro",
+   "area": "Sector 56, Gurugram",
+   "lat": 28.4253,
+   "lon": 77.0985
+  },
+  {
+   "brand": "Bistro",
+   "area": "Sector 62, Gurugram",
+   "lat": 28.4077,
+   "lon": 77.0824
+  },
+  {
+   "brand": "Bistro",
+   "area": "Sector 62, Noida",
+   "lat": 28.6211,
+   "lon": 77.3643
+  },
+  {
+   "brand": "Bistro",
+   "area": "Sector 4, Noida",
+   "lat": 28.585,
+   "lon": 77.319
+  },
+  {
+   "brand": "Bistro",
+   "area": "Sector 45, Noida",
+   "lat": 28.551,
+   "lon": 77.353
+  },
+  {
+   "brand": "Bistro",
+   "area": "Indirapuram",
+   "lat": 28.64,
+   "lon": 77.368
+  },
+  {
+   "brand": "Bistro",
+   "area": "Vaishali",
+   "lat": 28.6472,
+   "lon": 77.3347
+  },
+  {
+   "brand": "Bistro",
+   "area": "Gaur City",
+   "lat": 28.6105,
+   "lon": 77.4254
+  },
+  {
+   "brand": "Zepto Cafe",
+   "area": "Dilshad Garden",
+   "lat": 28.6807,
+   "lon": 77.3221
+  },
+  {
+   "brand": "Zepto Cafe",
+   "area": "Ghitorni",
+   "lat": 28.4935,
+   "lon": 77.149
+  },
+  {
+   "brand": "Zepto Cafe",
+   "area": "Kirti Nagar",
+   "lat": 28.6533,
+   "lon": 77.1418
+  },
+  {
+   "brand": "Zepto Cafe",
+   "area": "Palam Vihar",
+   "lat": 28.5055,
+   "lon": 77.0382
+  },
+  {
+   "brand": "Zepto Cafe",
+   "area": "Nathupur",
+   "lat": 28.4895,
+   "lon": 77.0999
+  },
+  {
+   "brand": "Zepto Cafe",
+   "area": "Sector 38, Gurugram",
+   "lat": 28.4351,
+   "lon": 77.0404
+  },
+  {
+   "brand": "Zepto Cafe",
+   "area": "Bahlolpur, Noida",
+   "lat": 28.612,
+   "lon": 77.392
+  },
+  {
+   "brand": "Zepto Cafe",
+   "area": "Sector 142, Noida",
+   "lat": 28.4975,
+   "lon": 77.4135
+  },
+  {
+   "brand": "Zepto Cafe",
+   "area": "Sector 117, Noida",
+   "lat": 28.58,
+   "lon": 77.396
+  },
+  {
+   "brand": "Zepto Cafe",
+   "area": "Gaur City",
+   "lat": 28.6105,
+   "lon": 77.4254
+  },
+  {
+   "brand": "Zepto Cafe",
+   "area": "Crossing Republic",
+   "lat": 28.629,
+   "lon": 77.438
+  },
+  {
+   "brand": "Zepto Cafe",
+   "area": "Gyan Khand, Indirapuram",
+   "lat": 28.643,
+   "lon": 77.368
+  }
+ ],
  "protect": {
   "East of Kailash": [
    1,
    9
   ],
   "Sector 38": [
-   7
+   6
   ],
   "Sushant Lok I": [
    8
+  ],
+  "Shakti Nagar": [
+   10
   ]
  },
  "protect_km": 3.5
